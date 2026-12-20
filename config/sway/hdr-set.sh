@@ -2,24 +2,31 @@
 # Single entry point for HDR on the QD-OLED (DP-1). Sway refuses `hdr on` while an output
 # color profile is set, so the profile is dropped before HDR and restored after
 # (accurate = EDID primaries, unless color-toggle.sh left it stretched).
+# eog's display-profile key follows the same state: cleared (sRGB) whenever Sway does the
+# mapping (HDR, accurate), set to the panel profile only in stretched SDR.
 # Callers: hdr-toggle.sh (Mod+F9), eww quicksettings, eww mode, eww reset-displays.
 out=DP-1
 stretch="${XDG_RUNTIME_DIR:-/tmp}/sway-stretch-$out"
+icc="${XDG_CONFIG_HOME:-$HOME/.config}/sway/mo32u24-native.icc"
 hdr_now() { swaymsg -t get_outputs | jq -r ".[] | select(.name==\"$out\") | .hdr"; }
+eog_profile() { dconf write /org/gnome/eog/view/display-profile "'$1'" 2>/dev/null; }
 
 case "${1:-}" in
 on)
 	swaymsg "output $out color_profile gamma22"
 	swaymsg "output $out hdr on"
 	swaymsg "output $out render_bit_depth 10"
+	eog_profile ""
 	;;
 off)
 	swaymsg "output $out hdr off"
 	swaymsg "output $out render_bit_depth 10"
 	if [ -f "$stretch" ]; then
 		swaymsg "output $out color_profile gamma22"
+		eog_profile "$icc"
 	else
 		swaymsg "output $out color_profile --device-primaries gamma22"
+		eog_profile ""
 	fi
 	;;
 toggle)

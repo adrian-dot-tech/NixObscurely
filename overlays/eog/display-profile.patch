@@ -1,0 +1,114 @@
+diff --git a/data/org.gnome.eog.gschema.xml.in b/data/org.gnome.eog.gschema.xml.in
+index 2bd7716..0fb9893 100644
+--- a/data/org.gnome.eog.gschema.xml.in
++++ b/data/org.gnome.eog.gschema.xml.in
+@@ -51,6 +51,11 @@
+       <summary>Use a custom background color</summary>
+       <description>If this is active, the color set by the background-color key will be used to fill the area behind the image. If it is not set, the current GTK+ theme will determine the fill color.</description>
+     </key>
++    <key name="display-profile" type="s">
++      <default>''</default>
++      <summary>Display ICC profile</summary>
++      <description>Path to an ICC profile describing the display. Images are converted from their embedded profile into this profile before being shown. If empty, the profile is taken from the X11 _ICC_PROFILE atom where available, and sRGB is assumed otherwise (always the case on Wayland). Changing this key re-applies the conversion to the current image.</description>
++    </key>
+   </schema>
+   <schema gettext-domain="@GETTEXT_PACKAGE@" id="org.gnome.eog.fullscreen" path="/org/gnome/eog/fullscreen/">
+     <key name="loop" type="b">
+diff --git a/src/eog-config-keys.h b/src/eog-config-keys.h
+index 252a329..76ab645 100644
+--- a/src/eog-config-keys.h
++++ b/src/eog-config-keys.h
+@@ -49,6 +49,7 @@
+ #define EOG_CONF_VIEW_TRANSPARENCY		"transparency"
+ #define EOG_CONF_VIEW_TRANS_COLOR		"trans-color"
+ #define EOG_CONF_VIEW_USE_BG_COLOR		"use-background-color"
++#define EOG_CONF_VIEW_DISPLAY_PROFILE		"display-profile"
+ 
+ #define EOG_CONF_FULLSCREEN_LOOP		"loop"
+ #define EOG_CONF_FULLSCREEN_UPSCALE		"upscale"
+diff --git a/src/eog-window.c b/src/eog-window.c
+index cd74f65..89f9d52 100644
+--- a/src/eog-window.c
++++ b/src/eog-window.c
+@@ -406,6 +406,31 @@ eog_window_get_display_profile (GtkWidget *window)
+ 	int result;
+ 	cmsHPROFILE profile = NULL;
+ 	char *atom_name;
++	gchar *profile_path;
++
++	/* An explicitly configured display profile wins over anything the
++	 * windowing system reports. This is the only way to get a display
++	 * profile on Wayland, where there is no equivalent of _ICC_PROFILE. */
++	profile_path = g_settings_get_string (EOG_WINDOW (window)->priv->view_settings,
++	                                      EOG_CONF_VIEW_DISPLAY_PROFILE);
++	if (profile_path != NULL && *profile_path != '\0') {
++		profile = cmsOpenProfileFromFile (profile_path, "r");
++		if (profile == NULL) {
++			eog_debug_message (DEBUG_LCMS,
++			                   "Could not open configured display profile %s, ignoring",
++			                   profile_path);
++		} else if (cmsGetColorSpace (profile) != cmsSigRgbData) {
++			eog_debug_message (DEBUG_LCMS,
++			                   "Configured display profile %s is not RGB, ignoring",
++			                   profile_path);
++			cmsCloseProfile (profile);
++			profile = NULL;
++		}
++	}
++	g_free (profile_path);
++
++	if (profile != NULL)
++		return profile;
+ 
+ 	screen = gtk_widget_get_screen (window);
+ 
+@@ -482,6 +507,26 @@ eog_window_get_display_profile (GtkWidget *window)
+ 
+ 	return profile;
+ }
++
++static void
++eog_window_display_profile_changed_cb (GSettings   *settings,
++                                       const gchar *key,
++                                       gpointer     user_data)
++{
++	EogWindow *window = EOG_WINDOW (user_data);
++	EogWindowPrivate *priv = window->priv;
++
++	if (priv->display_profile != NULL) {
++		cmsCloseProfile (priv->display_profile);
++		priv->display_profile = NULL;
++	}
++
++	priv->display_profile = eog_window_get_display_profile (GTK_WIDGET (window));
++
++	/* The display transform is baked into the pixbuf at load time, so the
++	 * current image has to be loaded again to pick up the new profile. */
++	eog_window_reload_image (window);
++}
+ #endif
+ 
+ static void
+@@ -4571,6 +4616,10 @@ eog_window_init (EogWindow *window)
+ #if defined(HAVE_LCMS) && defined(GDK_WINDOWING_X11)
+ 	window->priv->display_profile =
+ 		eog_window_get_display_profile (GTK_WIDGET (window));
++	g_signal_connect (priv->view_settings,
++	                  "changed::" EOG_CONF_VIEW_DISPLAY_PROFILE,
++	                  G_CALLBACK (eog_window_display_profile_changed_cb),
++	                  window);
+ #endif
+ 
+ 	window->priv->gallery_position = EOG_WINDOW_GALLERY_POS_BOTTOM;
+@@ -4677,6 +4726,11 @@ eog_window_dispose (GObject *object)
+ 	eog_window_clear_transform_job (window);
+ 
+ 	if (priv->view_settings) {
++#if defined(HAVE_LCMS) && defined(GDK_WINDOWING_X11)
++		g_signal_handlers_disconnect_by_func (priv->view_settings,
++		                                      eog_window_display_profile_changed_cb,
++		                                      window);
++#endif
+ 		g_object_unref (priv->view_settings);
+ 		priv->view_settings = NULL;
+ 	}
