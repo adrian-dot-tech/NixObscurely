@@ -98,6 +98,19 @@
       (label :class "s-icon" :text {clock_date ? "󰃭" : "󰅐"})
       (label :class "s-val"  :text {clock_date ? datestr : clock}))))
 
+;; Amber pill shown only while DP-1 is in stretched (panel-native) color and not HDR;
+;; reads the same `displays` listener as Quick Settings. Click returns to accurate.
+(defwidget colormode []
+  (box :space-evenly false :spacing 8
+       :visible {arraylength(jq(displays, '[.[] | select(.name == "DP-1" and .stretched and (.hdr | not))]')) > 0}
+    (eventbox :class "mod colormode"
+              :onclick "setsid -f $HOME/.config/sway/color-toggle.sh"
+              :tooltip "Color: stretched (panel-native gamut) — click for accurate"
+      (box :class "colormode-inner" :space-evenly false :spacing 10
+        (label :class "s-icon" :text "󰏘")
+        (label :class "s-val"  :text "Stretched")))
+    (sep)))
+
 (defwidget launcher []
   (button :class "mod iconbtn launcher" :onclick "setsid -f bash $HOME/.config/eww/scripts/launcher-toggle"
           :onrightclick "setsid -f bash $HOME/.config/eww/scripts/notif-toggle"
@@ -120,6 +133,7 @@
     (box :class "sec sec-center" :halign "center" :space-evenly false
       (media))
     (box :class "sec sec-right" :halign "end" :space-evenly false :spacing 8
+      (colormode)
       (audio)
       (sep)
       (net)

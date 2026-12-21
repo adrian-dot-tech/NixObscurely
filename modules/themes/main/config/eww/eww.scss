@@ -5,105 +5,220 @@
 
 // ---- type scale (single source of truth; see docs/glacial-design-language.md §Typography) ----
 //  Every widget references a tier — never an ad-hoc px. Text floor = $fs-caption.
-$fs-caption:  14px;   // smallest text: hints, badges, dense grid labels (core freq, °C), sub-captions
-$fs-small:    16px;   // secondary text: sub-values, dim body, most captions
-$fs-body:     18px;   // default: labels, values, row titles, input, section headers (= reset base)
-$fs-strong:   21px;   // emphasis: prominent values
-$fs-title:    24px;   // widget titles
-$fs-glyph:    22px;   // inline action glyphs
-$fs-glyph-lg: 30px;   // row / state / button glyphs
-$fs-hero:     36px;   // hero glyph / big number
-$fs-hero-xl:  46px;   // biggest hero: weather / artwork / confirm icon
+$fs-caption: 14px; // smallest text: hints, badges, dense grid labels (core freq, °C), sub-captions
+$fs-small: 16px; // secondary text: sub-values, dim body, most captions
+$fs-body: 18px; // default: labels, values, row titles, input, section headers (= reset base)
+$fs-strong: 21px; // emphasis: prominent values
+$fs-title: 24px; // widget titles
+$fs-glyph: 22px; // inline action glyphs
+$fs-glyph-lg: 30px; // row / state / button glyphs
+$fs-hero: 36px; // hero glyph / big number
+$fs-hero-xl: 46px; // biggest hero: weather / artwork / confirm icon
 //  Structural exceptions (shape, not text): bar separator `.sep` 11px · toggle knob `.qs-dot` 9px.
 
-* { all: unset; font-family: "FiraMono Nerd Font"; font-size: $fs-body; }
+* {
+  all: unset;
+  font-family: "FiraMono Nerd Font";
+  font-size: $fs-body;
+}
 // The GTK theme paints the top-level window (a square, opaque-ish fill) via a
 // `window.background` selector that outranks `* { all: unset }`. Kill it so popups
 // float as just their rounded card (visible on inset popups like the audio one; the
 // bar/QS hide it by sitting flush to a screen edge).
-window, window.background { background-color: transparent; box-shadow: none; }
-label { margin: -3px 0; }   // trim the font's ~10px line-box slack -> slimmer pills, same glyph size
+window,
+window.background {
+  background-color: transparent;
+  box-shadow: none;
+}
+label {
+  margin: -3px 0;
+} // trim the font's ~10px line-box slack -> slimmer pills, same glyph size
 
 // ---- glacial tiers (from the wallpaper) ----
-$bg:         rgba(14, 20, 32, 0.90);   // island fill (translucent)
-$pill:       rgba(31, 44, 60, 0.71);   // inner module pills
+$bg: rgba(14, 20, 32, 0.9); // island fill (translucent)
+$pill: rgba(31, 44, 60, 0.71); // inner module pills
 $pill-hover: rgba(46, 64, 88, 0.82);
-$border:     rgba(42, 59, 82, 0.70);
-$inactive:   #4C5D72;                  // empty workspaces / disabled
-$text2:      #90A4BC;                  // module icons / secondary
-$occupied:   #5E8DB8;                  // workspaces with windows
-$text:       #CBD8EA;                  // primary values
-$accent:     #8CC6F2;                  // focus / active
-$accent-br:  #A6CCEC;                  // focused workspace glyph (color-only)
-$warn:       #E7B872;                  // urgent / warning ONLY
+$border: rgba(42, 59, 82, 0.7);
+$inactive: #4c5d72; // empty workspaces / disabled
+$text2: #90a4bc; // module icons / secondary
+$occupied: #5e8db8; // workspaces with windows
+$text: #cbd8ea; // primary values
+$accent: #8cc6f2; // focus / active
+$accent-br: #a6ccec; // focused workspace glyph (color-only)
+$warn: #e7b872; // urgent / warning ONLY
 
 // ---- island ----
 .bar-root {
   background-color: $bg;
   border: 1px solid $border;
   border-radius: 16px;
-  margin: 5px 9px 0px 9px;  // 5px float top; 9px sides (1px tighter than the window's 10); bottom 0
+  margin: 5px 9px 0px 9px; // 5px float top; 9px sides (1px tighter than the window's 10); bottom 0
   padding: 0 10px;
   color: $text;
 }
-.sec { padding: 6px 0; }   // pills now float in the bar (glyphs slimmed via negative label margin)
+.sec {
+  padding: 6px 0;
+} // pills now float in the bar (glyphs slimmed via negative label margin)
 
 // ---- module pills ----
-.mod { padding: 1px 15px; border-radius: 13px; }
-.audio-inner { padding: 1px 15px; }   // eventbox ignores padding; put it on the child
-.media-inner { padding: 1px 15px; }   // media is now an eventbox too (left=play/pause, right=popup)
-.clock-inner { padding: 1px 15px; }   // clock is an eventbox too (left=toggle time/date, right=popup)
-.sensors-inner { padding: 1px 10px 1px 15px; }   // sensors is an eventbox too (left=btop, right=sysmon popup); 10px right per below
-.net-inner { padding: 1px 15px; }   // net is an eventbox too (left=copy IP, right=network popup)
-.sensors, .ws, .audio, .net, .clock, .media {
+.mod {
+  padding: 1px 15px;
+  border-radius: 13px;
+}
+.audio-inner {
+  padding: 1px 15px;
+} // eventbox ignores padding; put it on the child
+.media-inner {
+  padding: 1px 15px;
+} // media is now an eventbox too (left=play/pause, right=popup)
+.clock-inner {
+  padding: 1px 15px;
+} // clock is an eventbox too (left=toggle time/date, right=popup)
+.sensors-inner {
+  padding: 1px 10px 1px 15px;
+} // sensors is an eventbox too (left=btop, right=sysmon popup); 10px right per below
+.net-inner {
+  padding: 1px 15px;
+} // net is an eventbox too (left=copy IP, right=network popup)
+.sensors,
+.ws,
+.audio,
+.net,
+.clock,
+.media {
   background-color: $pill;
 }
 
-.s-icon { color: $text2; }
-.s-val  { color: $text; }
-.warn   { color: $warn; }
-.sensors .s-val { min-width: 40px; }   // static-ish value slot: covers digit changes without big trailing
-.sensors .statitem:last-child .s-val { min-width: 0; }   // temp is last -> no trailing slot
-.sensors .statitem:nth-child(2) .s-val { min-width: 54px; }   // memory: reserve 5 chars ("12.4G"=53px) so 10G+ never shifts
-.sensors { padding-right: 10px; }   // trim right padding to visually match the left
-.netspd   { min-width: 46px; }
-.sep { color: $inactive; font-size: 11px; padding: 0 2px; }   // structural separator glyph (not text)
+.s-icon {
+  color: $text2;
+}
+.s-val {
+  color: $text;
+}
+.warn {
+  color: $warn;
+}
+.sensors .s-val {
+  min-width: 40px;
+} // static-ish value slot: covers digit changes without big trailing
+.sensors .statitem:last-child .s-val {
+  min-width: 0;
+} // temp is last -> no trailing slot
+.sensors .statitem:nth-child(2) .s-val {
+  min-width: 54px;
+} // memory: reserve 5 chars ("12.4G"=53px) so 10G+ never shifts
+.sensors {
+  padding-right: 10px;
+} // trim right padding to visually match the left
+.netspd {
+  min-width: 46px;
+}
+.sep {
+  color: $inactive;
+  font-size: 11px;
+  padding: 0 2px;
+} // structural separator glyph (not text)
+
+// ---- color-mode pill: amber = "you are not color-accurate right now" (the one non-urgent use of $warn) ----
+.colormode {
+  background-color: rgba(231, 184, 114, 0.18);
+  transition: background-color 150ms ease;
+}
+.colormode-inner {
+  padding: 1px 15px;
+}
+.colormode .s-icon,
+.colormode .s-val {
+  color: $warn;
+}
+.colormode:hover {
+  background-color: rgba(231, 184, 114, 0.3);
+}
 
 // ---- round icon buttons (launcher, power) ----
 .iconbtn {
   background-color: $pill;
   border-radius: 999px;
   padding: 3px 13px;
-  transition: background-color 150ms ease, color 150ms ease;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
 }
-.iconbtn:hover { background-color: $pill-hover; }
-.launcher { color: $accent; padding: 5px 15px 5px 11px; }
-.power    { color: $text2; }
-.power:hover { color: $warn; }
+.iconbtn:hover {
+  background-color: $pill-hover;
+}
+.launcher {
+  color: $accent;
+  padding: 5px 15px 5px 11px;
+}
+.power {
+  color: $text2;
+}
+.power:hover {
+  color: $warn;
+}
 
 // ---- workspaces (color-only focus) ----
-.ws { padding: 0px 8px 0px 5px; }
+.ws {
+  padding: 0px 8px 0px 5px;
+}
 .wsbtn {
   padding: 0 10px;
   color: $inactive;
   transition: color 150ms ease;
 }
-.wsbtn.occupied { color: $occupied; }
-.wsbtn.visible  { color: $text2; }
-.wsbtn.focused  { color: $accent-br; }
-.wsbtn.urgent   { color: $warn; }
-.wsbtn:hover    { color: $text; }
+.wsbtn.occupied {
+  color: $occupied;
+}
+.wsbtn.visible {
+  color: $text2;
+}
+.wsbtn.focused {
+  color: $accent-br;
+}
+.wsbtn.urgent {
+  color: $warn;
+}
+.wsbtn:hover {
+  color: $text;
+}
 
 // ---- media ----
-.m-icon   { color: $accent; margin-right: 8px; }
-.m-artist { color: $text; }
-.m-dash   { color: $text2; margin: 0 15px; }   // 70% of the old 2-space (22px) gap
-.m-title  { color: $text; }
-.media.paused .m-title, .media.paused .m-artist, .media.paused .m-icon { color: $text2; }
+.m-icon {
+  color: $accent;
+  margin-right: 8px;
+}
+.m-artist {
+  color: $text;
+}
+.m-dash {
+  color: $text2;
+  margin: 0 15px;
+} // 70% of the old 2-space (22px) gap
+.m-title {
+  color: $text;
+}
+.media.paused .m-title,
+.media.paused .m-artist,
+.media.paused .m-icon {
+  color: $text2;
+}
 
 // ---- interactive bar modules (sensors / audio / net / media / clock) — smooth hover, matching the panels ----
-.sensors, .audio, .net, .media, .clock { transition: background-color 150ms ease; }
-.sensors:hover, .audio:hover, .net:hover, .media:hover, .clock:hover { background-color: $pill-hover; }
+.sensors,
+.audio,
+.net,
+.media,
+.clock {
+  transition: background-color 150ms ease;
+}
+.sensors:hover,
+.audio:hover,
+.net:hover,
+.media:hover,
+.clock:hover {
+  background-color: $pill-hover;
+}
 
 // =====================================================================
 //  Quick Settings panel (glacial — reuses the tiers above)
@@ -116,53 +231,114 @@ $warn:       #E7B872;                  // urgent / warning ONLY
   padding: 18px;
   color: $text;
 }
-.qs-titlebar { }
-.qs-title { color: $text; font-size: $fs-title; }
-.qs-close {
-  color: $text2; padding: 4px 10px; border-radius: 999px;
-  transition: background-color 150ms ease, color 150ms ease;
+.qs-titlebar {
 }
-.qs-close:hover { color: $warn; background-color: $pill-hover; }
-.qs-hdr { color: $text2; font-size: $fs-small; }
-.qs-section { padding: 0 2px; }                 // transparent: header + content
-.qs-todo { color: $inactive; font-size: $fs-small; }
+.qs-title {
+  color: $text;
+  font-size: $fs-title;
+}
+.qs-close {
+  color: $text2;
+  padding: 4px 10px;
+  border-radius: 999px;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+.qs-close:hover {
+  color: $warn;
+  background-color: $pill-hover;
+}
+.qs-hdr {
+  color: $text2;
+  font-size: $fs-small;
+}
+.qs-section {
+  padding: 0 2px;
+} // transparent: header + content
+.qs-todo {
+  color: $inactive;
+  font-size: $fs-small;
+}
 
 // -- per-output display card --
-.qs-out { background-color: $pill; border-radius: 12px; padding: 11px 13px; }
-.qs-out-name { color: $text; font-size: $fs-body; }
-.qs-ctl-lbl { color: $text2; font-size: $fs-small; }
+.qs-out {
+  background-color: $pill;
+  border-radius: 12px;
+  padding: 11px 13px;
+}
+.qs-out-name {
+  color: $text;
+  font-size: $fs-body;
+}
+.qs-ctl-lbl {
+  color: $text2;
+  font-size: $fs-small;
+}
 
 // -- VRR/HDR row: extra top gap so it sits off the scale row like the title sits off row 1 --
-.qs-vrr-row { margin-top: 5px; }
+.qs-vrr-row {
+  margin-top: 5px;
+}
 
 // -- chips (segmented control) --
 .qs-chip {
   background-color: rgba(14, 20, 32, 0.55);
-  color: $text2; border-radius: 8px; padding: 5px 11px;
-  transition: background-color 150ms ease, color 150ms ease;
+  color: $text2;
+  border-radius: 8px;
+  padding: 5px 11px;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
 }
-.qs-chip:hover { background-color: $pill-hover; color: $text; }
-.qs-chip.on { background-color: rgba(140, 198, 242, 0.20); color: $accent; }
+.qs-chip:hover {
+  background-color: $pill-hover;
+  color: $text;
+}
+.qs-chip.on {
+  background-color: rgba(140, 198, 242, 0.2);
+  color: $accent;
+}
 
 // -- toggles --
 .qs-tgl {
   background-color: rgba(14, 20, 32, 0.55);
-  border-radius: 8px; padding: 5px 12px;
-  transition: background-color 150ms ease, color 150ms ease;
+  border-radius: 8px;
+  padding: 5px 12px;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
 }
-.qs-tgl .qs-dot { font-size: 9px; }   // structural knob dot (not text)
-.qs-tgl:hover { background-color: $pill-hover; }
-.qs-tgl.off, .qs-tgl.off .qs-dot { color: $inactive; }
-.qs-tgl.on,  .qs-tgl.on  .qs-dot { color: $accent; }
+.qs-tgl .qs-dot {
+  font-size: 9px;
+} // structural knob dot (not text)
+.qs-tgl:hover {
+  background-color: $pill-hover;
+}
+.qs-tgl.off,
+.qs-tgl.off .qs-dot {
+  color: $inactive;
+}
+.qs-tgl.on,
+.qs-tgl.on .qs-dot {
+  color: $accent;
+}
 
 // -- reset displays / reload sway buttons --
 .qs-reset {
   background-color: $pill;
-  color: $text2; border-radius: 9px; padding: 7px 0;
+  color: $text2;
+  border-radius: 9px;
+  padding: 7px 0;
   margin-top: 2px;
-  transition: background-color 150ms ease, color 150ms ease;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
 }
-.qs-reset:hover { background-color: $pill-hover; color: $text; }
+.qs-reset:hover {
+  background-color: $pill-hover;
+  color: $text;
+}
 
 // -- scene mode buttons (Work / Focus / Cinema / Game) --
 .qs-mode {
@@ -170,40 +346,70 @@ $warn:       #E7B872;                  // urgent / warning ONLY
   color: $text2;
   border-radius: 10px;
   padding: 9px 0;
-  transition: background-color 150ms ease, color 150ms ease;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
 }
-.qs-mode:hover { background-color: $pill-hover; color: $accent; }
-.qs-mode.on { background-color: rgba(140, 198, 242, 0.20); color: $accent; }
+.qs-mode:hover {
+  background-color: $pill-hover;
+  color: $accent;
+}
+.qs-mode.on {
+  background-color: rgba(140, 198, 242, 0.2);
+  color: $accent;
+}
 
 // =====================================================================
 //  Audio popup (glacial — reuses the qs-* tiers + widgets)
 // =====================================================================
-.a-icon { color: $text2; font-size: $fs-glyph; }
-.a-app-name { color: $text; }
-.a-pct { color: $text2; min-width: 44px; }   // reserve space so the slider width stays stable
+.a-icon {
+  color: $text2;
+  font-size: $fs-glyph;
+}
+.a-app-name {
+  color: $text;
+}
+.a-pct {
+  color: $text2;
+  min-width: 44px;
+} // reserve space so the slider width stays stable
 
 // draggable volume slider (GTK scale)
 scale.a-slider trough {
-  background-color: rgba(14, 20, 32, 0.60);
+  background-color: rgba(14, 20, 32, 0.6);
   border-radius: 999px;
   min-height: 6px;
 }
-scale.a-slider highlight { background-color: $accent; border-radius: 999px; }
+scale.a-slider highlight {
+  background-color: $accent;
+  border-radius: 999px;
+}
 scale.a-slider slider {
   background-color: $text;
   border-radius: 999px;
-  min-width: 15px; min-height: 15px;
+  min-width: 15px;
+  min-height: 15px;
   margin: -6px;
 }
 
 // device picker rows
 .a-dev {
   background-color: rgba(14, 20, 32, 0.55);
-  color: $text2; border-radius: 8px; padding: 6px 11px;
-  transition: background-color 150ms ease, color 150ms ease;
+  color: $text2;
+  border-radius: 8px;
+  padding: 6px 11px;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
 }
-.a-dev:hover { background-color: $pill-hover; color: $text; }
-.a-dev.on { background-color: rgba(140, 198, 242, 0.20); color: $accent; }
+.a-dev:hover {
+  background-color: $pill-hover;
+  color: $text;
+}
+.a-dev.on {
+  background-color: rgba(140, 198, 242, 0.2);
+  color: $accent;
+}
 
 // =====================================================================
 //  Media popup (glacial — reuses qs-* tiers)
@@ -211,246 +417,626 @@ scale.a-slider slider {
 .m-art {
   background-color: rgba(14, 20, 32, 0.55);
   border-radius: 12px;
-  min-width: 92px; min-height: 92px;
+  min-width: 92px;
+  min-height: 92px;
 }
-.m-art image { border-radius: 12px; }
-.m-art-ph { color: $text2; font-size: $fs-hero-xl; }
-.m-title2 { color: $text;   font-size: $fs-body; }
-.m-meta   { color: $text2;  font-size: $fs-small; }
-.m-meta2  { color: $inactive; font-size: $fs-small; }
+.m-art image {
+  border-radius: 12px;
+}
+.m-art-ph {
+  color: $text2;
+  font-size: $fs-hero-xl;
+}
+.m-title2 {
+  color: $text;
+  font-size: $fs-body;
+}
+.m-meta {
+  color: $text2;
+  font-size: $fs-small;
+}
+.m-meta2 {
+  color: $inactive;
+  font-size: $fs-small;
+}
 
 // seek slider
-scale.m-seek trough    { background-color: rgba(14, 20, 32, 0.60); border-radius: 999px; min-height: 6px; }
-scale.m-seek highlight { background-color: $accent; border-radius: 999px; }
-scale.m-seek slider    { background-color: $text; border-radius: 999px; min-width: 14px; min-height: 14px; margin: -5px; }
-.m-time { color: $text2; font-size: $fs-small; padding-top: 8px; }
+scale.m-seek trough {
+  background-color: rgba(14, 20, 32, 0.6);
+  border-radius: 999px;
+  min-height: 6px;
+}
+scale.m-seek highlight {
+  background-color: $accent;
+  border-radius: 999px;
+}
+scale.m-seek slider {
+  background-color: $text;
+  border-radius: 999px;
+  min-width: 14px;
+  min-height: 14px;
+  margin: -5px;
+}
+.m-time {
+  color: $text2;
+  font-size: $fs-small;
+  padding-top: 8px;
+}
 
 // transport
-.m-transport { padding: 2px 0; }
-.m-btn {
-  color: $text2; font-size: $fs-glyph; padding: 4px 8px; border-radius: 999px;
-  transition: background-color 150ms ease, color 150ms ease;
+.m-transport {
+  padding: 2px 0;
 }
-.m-btn:hover { color: $text; background-color: $pill-hover; }
-.m-btn.on    { color: $accent; }
-.m-play      { color: $accent; font-size: $fs-glyph-lg; }
-.m-play:hover { color: $accent-br; }
+.m-btn {
+  color: $text2;
+  font-size: $fs-glyph;
+  padding: 4px 8px;
+  border-radius: 999px;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+.m-btn:hover {
+  color: $text;
+  background-color: $pill-hover;
+}
+.m-btn.on {
+  color: $accent;
+}
+.m-play {
+  color: $accent;
+  font-size: $fs-glyph-lg;
+}
+.m-play:hover {
+  color: $accent-br;
+}
 
 // source rows
 .m-src {
-  background-color: $pill;                 // match the unselected QS modes (.qs-mode)
-  color: $text2; border-radius: 8px; padding: 6px 11px;
-  transition: background-color 150ms ease, color 150ms ease;
+  background-color: $pill; // match the unselected QS modes (.qs-mode)
+  color: $text2;
+  border-radius: 8px;
+  padding: 6px 11px;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
 }
-.m-src:hover { background-color: $pill-hover; color: $text; }
-.m-src.on    { background-color: rgba(140, 198, 242, 0.20); color: $accent; }
-.m-src-state { font-size: $fs-small; }
-.m-src-app   { color: $text; }
-.m-src-title { color: $text2; }
+.m-src:hover {
+  background-color: $pill-hover;
+  color: $text;
+}
+.m-src.on {
+  background-color: rgba(140, 198, 242, 0.2);
+  color: $accent;
+}
+.m-src-state {
+  font-size: $fs-small;
+}
+.m-src-app {
+  color: $text;
+}
+.m-src-title {
+  color: $text2;
+}
 
 // visualizer strip — mirrored cava spectrum; bars grow up from a baseline, brighter = louder
-.m-viz { min-height: 30px; padding: 3px 2px 0 2px; }
+.m-viz {
+  min-height: 30px;
+  padding: 3px 2px 0 2px;
+}
 .m-viz-bar {
   min-width: 3px;
-  border-radius: 3px 3px 0 0;                                  // rounded tops
-  background-image: linear-gradient(to top, $occupied, $accent-br);   // base $occupied -> tip $accent-br
+  border-radius: 3px 3px 0 0; // rounded tops
+  background-image: linear-gradient(
+    to top,
+    $occupied,
+    $accent-br
+  ); // base $occupied -> tip $accent-br
 }
 
 // =====================================================================
 //  Date/Time popup (glacial)
 // =====================================================================
-.dt-time { color: $text;  font-size: $fs-hero; }
-.dt-date { color: $text2; font-size: $fs-body; }
+.dt-time {
+  color: $text;
+  font-size: $fs-hero;
+}
+.dt-date {
+  color: $text2;
+  font-size: $fs-body;
+}
 
 // month calendar (GTK calendar — styling is best-effort)
-.dt-cal { padding: 2px; }
-calendar.dt-cal { color: $text2; }
-calendar.dt-cal:selected {                             // today — no pill: GtkCalendar bakes the digit high in its cell, so a box can't be vertically centered. Emphasize with color + weight instead.
+.dt-cal {
+  padding: 2px;
+}
+calendar.dt-cal {
+  color: $text2;
+}
+calendar.dt-cal:selected {
+  // today — no pill: GtkCalendar bakes the digit high in its cell, so a box can't be vertically centered. Emphasize with color + weight instead.
   color: $accent;
   font-weight: bold;
   background-color: transparent;
 }
-calendar.dt-cal.header { color: $text; }               // month/year header
-calendar.dt-cal.highlight { color: $text2; }           // weekday names
+calendar.dt-cal.header {
+  color: $text;
+} // month/year header
+calendar.dt-cal.highlight {
+  color: $text2;
+} // weekday names
 
 // weather
-.dt-now { padding: 2px 0; }
-.dt-wicon  { color: $accent; font-size: $fs-hero-xl; }
-.dt-wtemp  { color: $text;  font-size: $fs-glyph-lg; }
-.dt-wdesc  { color: $text2; font-size: $fs-body; }
-.dt-wsub   { color: $text2; font-size: $fs-body; }
-.dt-wtoday { color: $text;  font-size: $fs-body; min-width: 64px; }
-.dt-wsun   { color: $text2; font-size: $fs-body; }
-.dt-dayname { color: $text; font-size: $fs-body; min-width: 48px; }
-.dt-wicon2  { color: $accent; font-size: $fs-glyph; }
-.dt-wrain   { color: $text2; font-size: $fs-body; }
+.dt-now {
+  padding: 2px 0;
+}
+.dt-wicon {
+  color: $accent;
+  font-size: $fs-hero-xl;
+}
+.dt-wtemp {
+  color: $text;
+  font-size: $fs-glyph-lg;
+}
+.dt-wdesc {
+  color: $text2;
+  font-size: $fs-body;
+}
+.dt-wsub {
+  color: $text2;
+  font-size: $fs-body;
+}
+.dt-wtoday {
+  color: $text;
+  font-size: $fs-body;
+  min-width: 64px;
+}
+.dt-wsun {
+  color: $text2;
+  font-size: $fs-body;
+}
+.dt-dayname {
+  color: $text;
+  font-size: $fs-body;
+  min-width: 48px;
+}
+.dt-wicon2 {
+  color: $accent;
+  font-size: $fs-glyph;
+}
+.dt-wrain {
+  color: $text2;
+  font-size: $fs-body;
+}
 
 // =====================================================================
 //  System monitor popup (glacial — reuses the qs-* tiers)
 // =====================================================================
-.sm-sub      { color: $text2; font-size: $fs-small; }
-.sm-big      { color: $text;  font-size: $fs-strong; }   // no min-width -> left-aligns with the CPU header (minor % jitter is fine)
-.sm-val      { color: $text2; font-size: $fs-small; }
-.sm-val.warn { color: $warn; }
-.sm-detail   { color: $text2; font-size: $fs-small; margin: 1px 0; }   // override the global -3px so stacked detail rows aren't munched
+.sm-sub {
+  color: $text2;
+  font-size: $fs-small;
+}
+.sm-big {
+  color: $text;
+  font-size: $fs-strong;
+} // no min-width -> left-aligns with the CPU header (minor % jitter is fine)
+.sm-val {
+  color: $text2;
+  font-size: $fs-small;
+}
+.sm-val.warn {
+  color: $warn;
+}
+.sm-detail {
+  color: $text2;
+  font-size: $fs-small;
+  margin: 1px 0;
+} // override the global -3px so stacked detail rows aren't munched
 
 // generic non-interactive fill bar (scale with the knob hidden)
-scale.sm-bar trough    { background-color: rgba(14, 20, 32, 0.60); border-radius: 999px; min-height: 7px; }
-scale.sm-bar highlight { background-color: $accent; border-radius: 999px; }
-scale.sm-bar slider    { background-color: transparent; min-width: 0; min-height: 0; margin: 0; }
+scale.sm-bar trough {
+  background-color: rgba(14, 20, 32, 0.6);
+  border-radius: 999px;
+  min-height: 7px;
+}
+scale.sm-bar highlight {
+  background-color: $accent;
+  border-radius: 999px;
+}
+scale.sm-bar slider {
+  background-color: transparent;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+}
 
 // per-core CPU grid (usage bar height + freq label)
-.sm-cores    { margin-top: 2px; }
-.sm-corebar  { min-width: 11px; min-height: 24px; background-color: rgba(14, 20, 32, 0.55); border-radius: 2px; }
-.sm-corefill { min-width: 11px; border-radius: 2px; background-image: linear-gradient(to top, $occupied, $accent-br); }
-.sm-corefreq { color: $text2; font-size: $fs-caption; }
+.sm-cores {
+  margin-top: 2px;
+}
+.sm-corebar {
+  min-width: 11px;
+  min-height: 24px;
+  background-color: rgba(14, 20, 32, 0.55);
+  border-radius: 2px;
+}
+.sm-corefill {
+  min-width: 11px;
+  border-radius: 2px;
+  background-image: linear-gradient(to top, $occupied, $accent-br);
+}
+.sm-corefreq {
+  color: $text2;
+  font-size: $fs-caption;
+}
 
 // grouped temps
-.sm-temp-val      { color: $text;  font-size: $fs-body; }
-.sm-temp-val.warn { color: $warn; }
-.sm-temp-lbl      { color: $text2; font-size: $fs-caption; }
+.sm-temp-val {
+  color: $text;
+  font-size: $fs-body;
+}
+.sm-temp-val.warn {
+  color: $warn;
+}
+.sm-temp-lbl {
+  color: $text2;
+  font-size: $fs-caption;
+}
 
 // disks
-.sm-disk-mnt      { color: $text;  font-size: $fs-small; min-width: 70px; }
-.sm-disk-use      { color: $text2; font-size: $fs-small; min-width: 112px; }
-.sm-disk-pct      { color: $text2; font-size: $fs-small; min-width: 46px; }
-.sm-disk-pct.warn { color: $warn; }
+.sm-disk-mnt {
+  color: $text;
+  font-size: $fs-small;
+  min-width: 70px;
+}
+.sm-disk-use {
+  color: $text2;
+  font-size: $fs-small;
+  min-width: 112px;
+}
+.sm-disk-pct {
+  color: $text2;
+  font-size: $fs-small;
+  min-width: 46px;
+}
+.sm-disk-pct.warn {
+  color: $warn;
+}
 
 // =====================================================================
 //  Network popup (glacial — reuses the qs-* / sm-* tiers)
 // =====================================================================
-.n-root .qs-hdr { margin-bottom: 2px; }   // more gap between LOCAL/PUBLIC/TRAFFIC headers and their rows (counters the global -3px)
-.n-conn      { color: $accent; font-size: $fs-small; }
-.n-conn.warn { color: $warn; }
-.n-key       { color: $text2; font-size: $fs-small; min-width: 80px; }
-.n-val       { color: $text;  font-size: $fs-small; }
-.n-thr       { color: $text;  font-size: $fs-body; }
-.n-run {
-  background-color: rgba(140, 198, 242, 0.20);
-  color: $accent; border-radius: 8px; padding: 3px 13px;
-  transition: background-color 150ms ease, color 150ms ease;
+.n-root .qs-hdr {
+  margin-bottom: 2px;
+} // more gap between LOCAL/PUBLIC/TRAFFIC headers and their rows (counters the global -3px)
+.n-conn {
+  color: $accent;
+  font-size: $fs-small;
 }
-.n-run:hover { background-color: $pill-hover; color: $accent-br; }
+.n-conn.warn {
+  color: $warn;
+}
+.n-key {
+  color: $text2;
+  font-size: $fs-small;
+  min-width: 80px;
+}
+.n-val {
+  color: $text;
+  font-size: $fs-small;
+}
+.n-thr {
+  color: $text;
+  font-size: $fs-body;
+}
+.n-run {
+  background-color: rgba(140, 198, 242, 0.2);
+  color: $accent;
+  border-radius: 8px;
+  padding: 3px 13px;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+.n-run:hover {
+  background-color: $pill-hover;
+  color: $accent-br;
+}
 
 // =====================================================================
 //  App launcher (glacial — Spotlight/Raycast style)
 // =====================================================================
-.l-root { padding: 16px; }
+.l-root {
+  padding: 16px;
+}
 // Pin the card width so the layer-shell window (top-center = content-sized) doesn't jitter as
 // results change. Without this the window resizes to the widest row while typing. Value = each
 // window's :width − card margin (2×8). (Switcher/clipboard were only masked by always-wide content.)
-.l-fixedw       { min-width: 544px; }   // launcher  (:width 560)
-.l-fixedw-wide  { min-width: 604px; }   // switcher  (:width 620)
-.l-fixedw-xwide { min-width: 624px; }   // clipboard (:width 640)
+.l-fixedw {
+  min-width: 544px;
+} // launcher  (:width 560)
+.l-fixedw-wide {
+  min-width: 604px;
+} // switcher  (:width 620)
+.l-fixedw-xwide {
+  min-width: 624px;
+} // clipboard (:width 640)
 .l-search {
   background-color: rgba(14, 20, 32, 0.55);
-  border-radius: 12px; padding: 7px 15px;
+  border-radius: 12px;
+  padding: 7px 15px;
 }
-.l-search-icon { color: $accent; font-size: $fs-glyph; }
+.l-search-icon {
+  color: $accent;
+  font-size: $fs-glyph;
+}
 .l-input {
-  color: $text; font-size: $fs-body;
-  background-color: transparent; border: none; box-shadow: none; padding: 0;
+  color: $text;
+  font-size: $fs-body;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
   caret-color: $accent;
 }
-.l-input selection { background-color: rgba(140, 198, 242, 0.30); }
+.l-input selection {
+  background-color: rgba(140, 198, 242, 0.3);
+}
 
 .l-row {
-  background-color: transparent; border-radius: 9px; padding: 6px 10px;
+  background-color: transparent;
+  border-radius: 9px;
+  padding: 6px 10px;
   transition: background-color 120ms ease;
 }
-.l-row:hover { background-color: $pill-hover; }
-.l-row.on   { background-color: rgba(140, 198, 242, 0.20); }
-.l-row.on .l-name { color: $accent; }
-.l-name    { color: $text;     font-size: $fs-body; }
-.l-generic { color: $inactive; font-size: $fs-small; }
-.l-icon-ph { color: $text2;    font-size: $fs-glyph-lg; }
-.l-hint    { color: $inactive; font-size: $fs-caption; }
-.l-calc-eq { color: $accent;   font-size: $fs-strong; }
-.l-calc-val{ color: $text;     font-size: $fs-title; }
+.l-row:hover {
+  background-color: $pill-hover;
+}
+.l-row.on {
+  background-color: rgba(140, 198, 242, 0.2);
+}
+.l-row.on .l-name {
+  color: $accent;
+}
+.l-name {
+  color: $text;
+  font-size: $fs-body;
+}
+.l-generic {
+  color: $inactive;
+  font-size: $fs-small;
+}
+.l-icon-ph {
+  color: $text2;
+  font-size: $fs-glyph-lg;
+}
+.l-hint {
+  color: $inactive;
+  font-size: $fs-caption;
+}
+.l-calc-eq {
+  color: $accent;
+  font-size: $fs-strong;
+}
+.l-calc-val {
+  color: $text;
+  font-size: $fs-title;
+}
 
 // window switcher (reuses .l-* launcher styles)
-.l-name  { min-width: 112px; }             // align window titles after the app name
-.l-title { color: $text2; font-size: $fs-small; }
-.l-ws    { color: $inactive; font-size: $fs-caption; min-width: 19px; }
+.l-name {
+  min-width: 112px;
+} // align window titles after the app name
+.l-title {
+  color: $text2;
+  font-size: $fs-small;
+}
+.l-ws {
+  color: $inactive;
+  font-size: $fs-caption;
+  min-width: 19px;
+}
 
 // clipboard history (reuses .l-* launcher styles)
-.l-lead      { min-width: 56px; }         // fixed lead slot so text + image rows align
-.l-thumb     { border-radius: 5px; }
-.l-clip-icon { color: $text2; font-size: $fs-glyph; }
-.l-clip      { color: $text; font-size: $fs-small; }
+.l-lead {
+  min-width: 56px;
+} // fixed lead slot so text + image rows align
+.l-thumb {
+  border-radius: 5px;
+}
+.l-clip-icon {
+  color: $text2;
+  font-size: $fs-glyph;
+}
+.l-clip {
+  color: $text;
+  font-size: $fs-small;
+}
 
 // =====================================================================
 //  Notification center (glacial — left-edge mirror of quick-settings)
 // =====================================================================
-.notif-root { padding: 16px; }
-.notif-hdr  { margin-bottom: 2px; }
-.notif-clear {
-  color: $text2; font-size: $fs-small; padding: 4px 12px; border-radius: 999px;
-  margin-left: 16px;   // gap between the "· N" count and the button (header box is content-sized)
-  background-color: rgba(14, 20, 32, 0.55);
-  transition: background-color 150ms ease, color 150ms ease;
+.notif-root {
+  padding: 16px;
 }
-.notif-clear:hover { color: $warn; background-color: $pill-hover; }
+.notif-hdr {
+  margin-bottom: 2px;
+}
+.notif-clear {
+  color: $text2;
+  font-size: $fs-small;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-left: 16px; // gap between the "· N" count and the button (header box is content-sized)
+  background-color: rgba(14, 20, 32, 0.55);
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+.notif-clear:hover {
+  color: $warn;
+  background-color: $pill-hover;
+}
 
-.notif-scroll { min-height: 500px; }   // pins the scroll height (else GTK collapses it to 0); scrolls past
+.notif-scroll {
+  min-height: 500px;
+} // pins the scroll height (else GTK collapses it to 0); scrolls past
 
 .notif-row {
-  background-color: $pill; border-radius: 12px; padding: 10px 12px;
-  border-left: 3px solid transparent;         // urgency accent slot (kept even when normal)
+  background-color: $pill;
+  border-radius: 12px;
+  padding: 10px 12px;
+  border-left: 3px solid transparent; // urgency accent slot (kept even when normal)
 }
-.urgency-critical { border-left-color: $warn; }
-.urgency-critical .notif-summary { color: $accent-br; }
+.urgency-critical {
+  border-left-color: $warn;
+}
+.urgency-critical .notif-summary {
+  color: $accent-br;
+}
 .urgency-low .notif-app,
-.urgency-low .notif-summary { color: $text2; }   // low = dimmed one step
+.urgency-low .notif-summary {
+  color: $text2;
+} // low = dimmed one step
 
-.notif-lead    { min-width: 40px; }           // fixed lead slot so text left-edges align
-.notif-icon    { }
-.notif-glyph   { color: $text2; font-size: $fs-glyph-lg; }
-.notif-app     { color: $text2; font-size: $fs-caption; }
-.notif-summary { color: $text;  font-size: $fs-body; }
-.notif-body    { color: $text2; font-size: $fs-small; }
-.notif-x {
-  color: $inactive; font-size: $fs-body; padding: 2px 6px; border-radius: 999px;
-  transition: background-color 150ms ease, color 150ms ease;
+.notif-lead {
+  min-width: 40px;
+} // fixed lead slot so text left-edges align
+.notif-icon {
 }
-.notif-x:hover { color: $warn; background-color: $pill-hover; }
-.notif-empty { font-size: $fs-small; padding: 2px; }
+.notif-glyph {
+  color: $text2;
+  font-size: $fs-glyph-lg;
+}
+.notif-app {
+  color: $text2;
+  font-size: $fs-caption;
+}
+.notif-summary {
+  color: $text;
+  font-size: $fs-body;
+}
+.notif-body {
+  color: $text2;
+  font-size: $fs-small;
+}
+.notif-x {
+  color: $inactive;
+  font-size: $fs-body;
+  padding: 2px 6px;
+  border-radius: 999px;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+.notif-x:hover {
+  color: $warn;
+  background-color: $pill-hover;
+}
+.notif-empty {
+  font-size: $fs-small;
+  padding: 2px;
+}
 
 // click-away backdrop — invisible full-screen (minus bar) click catcher behind the bar popups
-.backdrop { background-color: transparent; }
+.backdrop {
+  background-color: transparent;
+}
 
 // =====================================================================
 //  Power menu (glacial centered modal)
 // =====================================================================
-.pm-root { padding: 22px; }
+.pm-root {
+  padding: 22px;
+}
 
 // -- action row --
-.pm-row { margin: 4px 0; }
-.pm-btn {
-  background-color: $pill; border-radius: 14px; padding: 14px 10px; min-width: 92px;
-  border: 2px solid transparent;   // reserved so the .on focus ring doesn't shift size
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+.pm-row {
+  margin: 4px 0;
 }
-.pm-btn:hover { background-color: $pill-hover; }
-.pm-btn.on { background-color: rgba(140, 198, 242, 0.20); border-color: $accent; }   // keyboard cursor
-.pm-btn-icon { color: $text; font-size: $fs-glyph-lg; }
-.pm-btn-lbl  { color: $text2; font-size: $fs-small; }
-.pm-btn:hover .pm-btn-lbl { color: $text; }
-.pm-btn.on .pm-btn-icon { color: $accent-br; }
-.pm-btn.on .pm-btn-lbl  { color: $accent; }
+.pm-btn {
+  background-color: $pill;
+  border-radius: 14px;
+  padding: 14px 10px;
+  min-width: 92px;
+  border: 2px solid transparent; // reserved so the .on focus ring doesn't shift size
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease;
+}
+.pm-btn:hover {
+  background-color: $pill-hover;
+}
+.pm-btn.on {
+  background-color: rgba(140, 198, 242, 0.2);
+  border-color: $accent;
+} // keyboard cursor
+.pm-btn-icon {
+  color: $text;
+  font-size: $fs-glyph-lg;
+}
+.pm-btn-lbl {
+  color: $text2;
+  font-size: $fs-small;
+}
+.pm-btn:hover .pm-btn-lbl {
+  color: $text;
+}
+.pm-btn.on .pm-btn-icon {
+  color: $accent-br;
+}
+.pm-btn.on .pm-btn-lbl {
+  color: $accent;
+}
 
 // -- confirmation --
-.pm-confirm { padding: 10px 4px 4px 4px; }
-.pm-confirm-icon { color: $accent; font-size: $fs-hero-xl; }
-.pm-confirm.danger .pm-confirm-icon { color: $warn; }   // reboot / poweroff
-.pm-confirm-q { color: $text; font-size: $fs-strong; }
-.pm-cbtn-in { padding: 0 2px; }
-.pm-cancel, .pm-ok {
-  border-radius: 999px; padding: 8px 20px; border: 2px solid transparent;   // reserved for the ring
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+.pm-confirm {
+  padding: 10px 4px 4px 4px;
 }
-.pm-cancel { background-color: rgba(14, 20, 32, 0.55); color: $text2; }
-.pm-cancel:hover, .pm-cancel.on { background-color: $pill-hover; color: $text; }
-.pm-ok { background-color: rgba(140, 198, 242, 0.20); color: $accent; }
-.pm-ok:hover, .pm-ok.on { background-color: rgba(140, 198, 242, 0.32); color: $accent-br; }
-.pm-cancel.on, .pm-ok.on { border-color: $accent; }   // keyboard focus ring — unambiguous cursor
+.pm-confirm-icon {
+  color: $accent;
+  font-size: $fs-hero-xl;
+}
+.pm-confirm.danger .pm-confirm-icon {
+  color: $warn;
+} // reboot / poweroff
+.pm-confirm-q {
+  color: $text;
+  font-size: $fs-strong;
+}
+.pm-cbtn-in {
+  padding: 0 2px;
+}
+.pm-cancel,
+.pm-ok {
+  border-radius: 999px;
+  padding: 8px 20px;
+  border: 2px solid transparent; // reserved for the ring
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease;
+}
+.pm-cancel {
+  background-color: rgba(14, 20, 32, 0.55);
+  color: $text2;
+}
+.pm-cancel:hover,
+.pm-cancel.on {
+  background-color: $pill-hover;
+  color: $text;
+}
+.pm-ok {
+  background-color: rgba(140, 198, 242, 0.2);
+  color: $accent;
+}
+.pm-ok:hover,
+.pm-ok.on {
+  background-color: rgba(140, 198, 242, 0.32);
+  color: $accent-br;
+}
+.pm-cancel.on,
+.pm-ok.on {
+  border-color: $accent;
+} // keyboard focus ring — unambiguous cursor
