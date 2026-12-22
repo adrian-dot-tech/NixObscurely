@@ -56,6 +56,12 @@ in {
       xfce4-exo # this is for xfce shortcuts like open terminal
     ];
 
+    # WinBox, Mikrotik Router Managment
+    programs.winbox = {
+      enable = true;
+      openFirewall = true;
+    };
+
     # GParted (and any polkit pkexec GUI) needs a SETUID pkexec to escalate. This
     # nixpkgs' polkit module gates its own setuid-pkexec wrapper behind
     # `security.polkit.enablePkexecWrapper` (mkEnableOption, default FALSE) — so
