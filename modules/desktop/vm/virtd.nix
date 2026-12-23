@@ -16,7 +16,7 @@ in {
     user.packages = with pkgs; [
       ebtables
       nftables
-      bridge-utils
+      iproute2
       dnsmasq
       libguestfs
       virtiofsd # file system sharing

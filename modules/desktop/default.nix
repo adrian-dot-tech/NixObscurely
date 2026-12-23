@@ -53,7 +53,7 @@ in {
           corefonts # real MS core web fonts: Times New Roman, Arial, Courier New, Georgia, Verdana…
           vista-fonts # ClearType/Office collection: Calibri, Cambria, Candara, Consolas, Constantia, Corbel (modern Word/Excel defaults)
           liberation_ttf
-          ttf_bitstream_vera
+          ttf-bitstream-vera
           dejavu_fonts
           terminus_font
           bakoma_ttf

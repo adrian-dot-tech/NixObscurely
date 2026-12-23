@@ -35,7 +35,7 @@ in {
         ocl-icd
 
         # Multimedia frameworks support
-        gst_all_1.gst-vaapi
+        gst_all_1.gst-plugins-bad
       ];
     };
 

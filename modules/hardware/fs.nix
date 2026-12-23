@@ -33,7 +33,6 @@ in {
         f2fs-tools
         xfsprogs
         fuse3
-        fuse2
         gf
         gptfdisk # gpt cli util
       ];

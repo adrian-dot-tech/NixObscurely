@@ -227,7 +227,7 @@ for_window [app_id="org.gnome.Calculator"]            move container to workspac
 for_window [app_id="sysmon-btop"]                     move container to workspace number 9, workspace number 9
 # 10 music
 for_window [app_id="lollypop"]                         move container to workspace number 10, workspace number 10
-for_window [class="Sonixd"]                            move container to workspace number 10, workspace number 10
+for_window [class="feishin"]                            move container to workspace number 10, workspace number 10
 # 11 background (ardour is GTK2/Xwayland -> both app_id+class hedged) + manual catch-all
 for_window [app_id="Ardour"]                           move container to workspace number 11, workspace number 11
 for_window [class="Ardour"]                            move container to workspace number 11, workspace number 11
@@ -289,7 +289,7 @@ bindsym $mod+shift+q exec chromium
 bindsym $mod+e exec thunar
 bindsym $mod+c exec gnome-calculator
 bindsym $mod+x exec lollypop
-bindsym $mod+shift+x exec sonixd
+bindsym $mod+shift+x exec feishin
 bindsym $mod+shift+v exec virt-manager
 
 # media

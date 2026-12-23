@@ -25,7 +25,7 @@ in {
       traceroute # trace ip address to initial ip
       fastfetch
       aria2 # fast cli downloader
-      mat2 # utility for removing metadata from files
+      old.mat2 # utility for removing metadata from files
       netdiscover # discovering devices in local network
       ffmpeg # convert media files
       libheif # to view .heic files

@@ -6,7 +6,8 @@
     # Core dependencies
     nixpkgs.url = "nixpkgs/nixos-unstable"; # primary nixpkgs
     nixpkgs-unstable.url = "nixpkgs/nixpkgs-unstable"; # for packages on the edge (overlay `unstable`)
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
+    nixpkgs-old.url = "github:nixos/nixpkgs/nixos-26.05"; 
     home-manager.url = "github:rycee/home-manager/master";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -22,6 +23,7 @@
     nixpkgs,
     nixpkgs-unstable,
     nixpkgs-stable,
+    nixpkgs-old,
     ...
   }: let
     inherit (lib.my) mapModules mapModulesRec mapHosts;
@@ -37,6 +39,7 @@
     pkgs = mkPkgs nixpkgs [self.overlay];
     pkgs' = mkPkgs nixpkgs-unstable [];
     pkgs-stable = mkPkgs nixpkgs-stable [];
+    pkgs-old = mkPkgs nixpkgs-old [];
 
     lib =
       nixpkgs.lib.extend
@@ -52,6 +55,7 @@
     overlay = final: prev: {
       unstable = pkgs';
       stable = pkgs-stable;
+      old = pkgs-old;
       my = self.packages."${system}";
     };
 
